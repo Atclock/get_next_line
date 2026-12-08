@@ -6,42 +6,37 @@
 /*   By: yabuzano <yabuzano@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:38:14 by yabuzano          #+#    #+#             */
-/*   Updated: 2026/12/08 18:15:26 by yabuzano         ###   ########.fr       */
+/*   Updated: 2026/12/08 19:13:33 by yabuzano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
+static char	*cmem(char *buf, char *s)
+{
+	free(buf);
+	free(s);
+	return (NULL);
+}
+
 static char	*r2s(int fd, char *s)
 {
 	char	*buf;
-	char	*tmp;
 	ssize_t	bytes;
 
 	buf = malloc(BUFFER_SIZE + 1);
 	if (!buf)
-	{
-		free(s);
-		return (NULL);
-	}
+		return (cmem(NULL, s));
 	bytes = 1;
 	while (!gstrchr(s, '\n') && bytes > 0)
 	{
 		bytes = read(fd, buf, BUFFER_SIZE);
 		if (bytes < 0)
-		{
-			free(buf);
-			free(s);
-			return (NULL);
-		}
+			return (cmem(buf, s));
 		buf[bytes] = '\0';
-		tmp = gstrjoin(s, buf);
-		if (!tmp)
-		{
-			free(buf);
-			return (NULL);
-		}
-		s = tmp;
+		s = gstrjoin(s, buf);
+		if (!s)
+			return (cmem(buf, NULL));
 	}
 	free(buf);
 	return (s);
@@ -77,7 +72,6 @@ static char	*trim(char *s)
 {
 	char	*ns;
 	size_t	i;
-	size_t	j;
 
 	i = 0;
 	while (s[i] && s[i] != '\n')
@@ -93,16 +87,7 @@ static char	*trim(char *s)
 		free(s);
 		return (NULL);
 	}
-	ns = malloc(gstrlen(s + i) + 1);
-	if (!ns)
-	{
-		free(s);
-		return (NULL);
-	}
-	j = 0;
-	while (s[i])
-		ns[j++] = s[i++];
-	ns[j] = '\0';
+	ns = gstrjoin(NULL, s + i);
 	free(s);
 	return (ns);
 }
