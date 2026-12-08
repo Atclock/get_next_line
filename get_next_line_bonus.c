@@ -6,7 +6,7 @@
 /*   By: yabuzano <yabuzano@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:38:14 by yabuzano          #+#    #+#             */
-/*   Updated: 2026/12/08 17:14:56 by yabuzano         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:15:26 by yabuzano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,10 @@ static char	*r2s(int fd, char *s)
 
 	buf = malloc(BUFFER_SIZE + 1);
 	if (!buf)
+	{
+		free(s);
 		return (NULL);
+	}
 	bytes = 1;
 	while (!gstrchr(s, '\n') && bytes > 0)
 	{
@@ -106,10 +109,10 @@ static char	*trim(char *s)
 
 char	*get_next_line(int fd)
 {
-	static char	*s[OPEN_MAX];
+	static char	*s[MAX_FD];
 	char		*line;
 
-	if (fd < 0 || fd >= OPEN_MAX || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= MAX_FD || BUFFER_SIZE <= 0)
 		return (NULL);
 	s[fd] = r2s(fd, s[fd]);
 	if (!s[fd])

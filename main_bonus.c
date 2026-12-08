@@ -6,7 +6,7 @@
 /*   By: yabuzano <yabuzano@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:21:09 by yabuzano          #+#    #+#             */
-/*   Updated: 2026/12/08 17:26:45 by yabuzano         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:16:31 by yabuzano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	main(void)
 	free(line);
 
 	line = get_next_line(fd2);
-	printf("B: %s, line");
+	printf("B: %s", line);
 	free(line);
 
 	line = get_next_line(fd1);
