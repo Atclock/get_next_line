@@ -6,7 +6,7 @@
 /*   By: yabuzano <yabuzano@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:38:14 by yabuzano          #+#    #+#             */
-/*   Updated: 2026/12/08 16:05:56 by yabuzano         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:31:29 by yabuzano         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ static char	*r2s(int fd, char *s)
 	if (!buf)
 		return (NULL);
 	bytes = 1;
-	tmp = NULL;
 	while (!gstrchr(s, '\n') && bytes > 0)
 	{
 		bytes = read(fd, buf, BUFFER_SIZE);
@@ -30,6 +29,13 @@ static char	*r2s(int fd, char *s)
 		{
 			free(buf);
 			free(s);
+			return (NULL);
+		}
+		buf[bytes] = '\0';
+		tmp = gstrjoin(s, buf);
+		if (!tmp)
+		{
+			free(buf);
 			return (NULL);
 		}
 		s = tmp;
@@ -78,7 +84,13 @@ static char	*trim(char *s)
 		free(s);
 		return (NULL);
 	}
-	ns = malloc(gstrlen(s) + i + 1);
+	i++;
+	if (!s[i])
+	{
+		free(s);
+		return (NULL);
+	}
+	ns = malloc(gstrlen(s + i) + 1);
 	if (!ns)
 	{
 		free(s);
