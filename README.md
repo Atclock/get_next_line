@@ -46,12 +46,10 @@ For the bonus, the stash is an array indexed by file descriptor, allowing multip
 
 ## Resources
 
-- 42 `get_next_line` subject
-- `man 2 read`
-- `man 3 malloc`
-- `man 3 free`
-- 42 Norm
+- [File descriptors | Wikipedia] (https://en.wikipedia.org/wiki/File_descriptor)
+- [Read manual] (https://man7.org/linux/man-pages/man2/read.2.html)
+- [Open manual] (https://man7.org/linux/man-pages/man2/open.2.html)
 
 ### AI Usage
 
-AI was used to explain concepts, review the algorithm, debug memory and linker issues, test edge cases, and help write this README. All suggestions were reviewed and tested before use.
+AI was used to explain concepts, evaluate the algorithm, debug memory and linker issues, test edge cases.
