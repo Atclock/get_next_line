@@ -46,9 +46,9 @@ For the bonus, the stash is an array indexed by file descriptor, allowing multip
 
 ## Resources
 
-- [File descriptors | Wikipedia] (https://en.wikipedia.org/wiki/File_descriptor)
-- [Read manual] (https://man7.org/linux/man-pages/man2/read.2.html)
-- [Open manual] (https://man7.org/linux/man-pages/man2/open.2.html)
+- [File descriptors | Wikipedia](https://en.wikipedia.org/wiki/File_descriptor)
+- [Read manual](https://man7.org/linux/man-pages/man2/read.2.html)
+- [Open manual](https://man7.org/linux/man-pages/man2/open.2.html)
 
 ### AI Usage
 
